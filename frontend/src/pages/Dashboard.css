@@ -1,0 +1,986 @@
+
+/* =========================================
+   FLUXO CERTO — DASHBOARD
+   Identidade visual: verde, moderno e elegante
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --vermelho: #c75b5b;
+    --vermelho-claro: #fbeeee;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--fundo);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   MENU LATERAL
+========================================= */
+
+.dashboard-sidebar {
+    width: 270px;
+    min-width: 270px;
+    min-height: 100vh;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px 24px;
+    background: linear-gradient(180deg, #173d2b 0%, #214d35 100%);
+    color: #ffffff;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+/* Área do logo */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 10px;
+    margin-bottom: 30px;
+    background: #f3f8f3;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sidebar-brand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-logo {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: 80px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Título das seções */
+
+.sidebar-section-title {
+    margin: 8px 0 14px 12px;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+/* Navegação */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 15px;
+    border-radius: 11px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #a8d5ad;
+}
+
+.sidebar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    min-width: 21px;
+    font-size: 18px;
+}
+
+/* Parte inferior do menu */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 47px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 270px;
+    padding: 0;
+}
+
+/* Cabeçalho */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90px;
+    padding: 20px 45px;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.header-greeting {
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.header-date {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Conteúdo */
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 38px 45px 30px;
+}
+
+/* =========================================
+   BOAS-VINDAS
+========================================= */
+
+.dashboard-welcome {
+    margin-bottom: 30px;
+}
+
+.welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    color: var(--verde-medio);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.dashboard-welcome h1 {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 33px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.dashboard-welcome p {
+    margin: 9px 0 0;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CARDS DE RESUMO
+========================================= */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.summary-card {
+    position: relative;
+    min-width: 0;
+    padding: 24px;
+    overflow: hidden;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+.summary-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.summary-card h3,
+.summary-card .card-title {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+    font-size: 20px;
+}
+
+.summary-card h2,
+.summary-card .card-value {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(21px, 2.2vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    overflow-wrap: anywhere;
+}
+
+.summary-card p {
+    margin: 9px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* Card de receitas */
+
+.card-receitas .summary-icon {
+    background: #e8f4eb;
+    color: #348052;
+}
+
+/* Card de despesas */
+
+.card-despesas .summary-icon {
+    background: #fbeeee;
+    color: var(--vermelho);
+}
+
+/* Card de saldo em destaque */
+
+.card-saldo {
+    background: linear-gradient(135deg, #214d35 0%, #32734d 100%);
+    border: none;
+    box-shadow: 0 10px 28px rgba(32, 83, 53, 0.17);
+}
+
+.card-saldo h3,
+.card-saldo .card-title,
+.card-saldo p {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.card-saldo h2,
+.card-saldo .card-value {
+    color: #ffffff;
+}
+
+.card-saldo .summary-icon {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* =========================================
+   ÁREA DE ANÁLISES
+========================================= */
+
+.dashboard-analises {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.dashboard-box {
+    min-width: 0;
+    padding: 25px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    box-shadow: var(--sombra);
+}
+
+.box-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.box-heading h2,
+.box-heading h3 {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.box-heading p {
+    margin: 5px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* Percentual de análise */
+
+.analysis-percentage {
+    margin-bottom: 10px;
+    color: var(--verde-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.analysis-description {
+    margin: 13px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Barras de progresso */
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #edf1ed;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #397653, #83b68b);
+    transition: width 0.5s ease;
+}
+
+/* Mensagens vazias */
+
+.empty-message {
+    padding: 20px 10px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =========================================
+   COMPARAÇÃO DE RECEITAS E DESPESAS
+========================================= */
+
+.comparison-item {
+    margin-bottom: 21px;
+}
+
+.comparison-item:last-child {
+    margin-bottom: 0;
+}
+
+.comparison-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--texto-principal);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.comparison-label span:last-child {
+    color: var(--texto-secundario);
+    font-weight: 700;
+}
+
+.comparison-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #edf1ed;
+    border-radius: 20px;
+}
+
+.comparison-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.revenue-fill {
+    background: linear-gradient(90deg, #397653, #83b68b);
+}
+
+.expense-fill {
+    background: linear-gradient(90deg, #c75b5b, #e9a1a1);
+}
+
+/* =========================================
+   PARCELAS
+========================================= */
+
+.dashboard-parcelas {
+    padding: 25px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    box-shadow: var(--sombra);
+}
+
+.parcelas-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.parcelas-heading h2 {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.parcelas-heading p {
+    margin: 5px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.parcelas-link {
+    color: var(--verde-principal);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.parcelas-link:hover {
+    color: var(--verde-medio);
+    text-decoration: underline;
+}
+
+/* Resumo das parcelas */
+
+.parcelas-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.parcela-info {
+    padding: 17px;
+    background: var(--verde-suave);
+    border: 1px solid #e8efe8;
+    border-radius: 13px;
+}
+
+.parcela-info span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.parcela-info strong {
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Status */
+
+.parcela-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-paga {
+    background: #e7f4e9;
+    color: #32734d;
+}
+
+.status-pendente {
+    background: #fff3df;
+    color: #a87928;
+}
+
+.status-total {
+    background: #edf1ed;
+    color: #5d6b60;
+}
+
+/* Progresso das parcelas */
+
+.parcelas-progress-area {
+    margin-top: 18px;
+}
+
+.parcelas-progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.parcelas-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #397653, #83b68b);
+    transition: width 0.5s ease;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.dashboard-footer {
+    padding: 25px 10px 8px;
+    color: #9aa59c;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .dashboard-sidebar {
+        width: 235px;
+        min-width: 235px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .dashboard-main {
+        margin-left: 235px;
+    }
+
+    .dashboard-content {
+        padding: 30px 25px;
+    }
+
+    .dashboard-header {
+        padding: 20px 25px;
+    }
+
+    .summary-cards {
+        gap: 14px;
+    }
+
+    .summary-card {
+        padding: 19px;
+    }
+
+    .dashboard-analises {
+        gap: 14px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .dashboard-sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        width: 180px;
+        min-height: 85px;
+        margin: 0 auto 18px;
+        padding: 10px;
+    }
+
+    .sidebar-logo {
+        width: 155px;
+        height: 65px;
+    }
+
+    .sidebar-section-title {
+        margin-top: 12px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .sidebar-link {
+        min-height: 43px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .sidebar-logout {
+        min-height: 42px;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+        min-height: auto;
+    }
+
+    .dashboard-header {
+        min-height: 75px;
+        padding: 16px 20px;
+    }
+
+    .header-greeting {
+        font-size: 17px;
+    }
+
+    .header-date {
+        font-size: 11px;
+        text-align: right;
+    }
+
+    .dashboard-content {
+        padding: 25px 18px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .summary-card {
+        padding: 21px;
+    }
+
+    .dashboard-analises {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-box {
+        padding: 21px;
+    }
+
+    .parcelas-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .parcelas-heading {
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+========================================= */
+
+@media (max-width: 420px) {
+    .dashboard-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .header-greeting {
+        font-size: 15px;
+    }
+
+    .header-date {
+        max-width: 120px;
+    }
+
+    .dashboard-content {
+        padding: 22px 13px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-box,
+    .dashboard-parcelas {
+        padding: 18px;
+    }
+
+    .sidebar-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .parcela-info strong {
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   REFINAMENTO VISUAL — DASHBOARD
+========================================= */
+
+/* Cards financeiros */
+
+.summary-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 26px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -38px;
+    bottom: -48px;
+    border-radius: 50%;
+    background: rgba(57, 118, 83, 0.06);
+    pointer-events: none;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(31, 65, 43, 0.12);
+}
+
+.summary-card h2,
+.summary-card .card-value {
+    font-size: clamp(23px, 2vw, 30px);
+    letter-spacing: -1px;
+}
+
+.summary-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    font-size: 21px;
+}
+
+/* Saldo em destaque */
+
+.card-saldo {
+    position: relative;
+    background: linear-gradient(135deg, #173d2b 0%, #34744d 100%);
+    box-shadow: 0 12px 30px rgba(23, 61, 43, 0.18);
+}
+
+.card-saldo::after {
+    width: 180px;
+    height: 180px;
+    right: -55px;
+    bottom: -85px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.card-saldo .summary-icon {
+    background: rgba(255, 255, 255, 0.17);
+}
+
+/* Painéis de análise */
+
+.dashboard-box,
+.dashboard-parcelas {
+    border-radius: 20px;
+    box-shadow: 0 5px 22px rgba(31, 65, 43, 0.045);
+    transition: box-shadow 0.25s ease;
+}
+
+.dashboard-box:hover,
+.dashboard-parcelas:hover {
+    box-shadow: 0 10px 28px rgba(31, 65, 43, 0.09);
+}
+
+.box-heading h2,
+.box-heading h3,
+.parcelas-heading h2 {
+    letter-spacing: -0.4px;
+}
+
+/* Barras de progresso */
+
+.progress-track,
+.comparison-track {
+    height: 11px;
+    background: #edf2ed;
+    border-radius: 30px;
+}
+
+.progress-fill,
+.comparison-fill,
+.parcelas-fill {
+    border-radius: 30px;
+}
+
+/* Informações das parcelas */
+
+.parcela-info {
+    border-radius: 15px;
+    padding: 19px;
+    transition: transform 0.2s ease;
+}
+
+.parcela-info:hover {
+    transform: translateY(-3px);
+}
+
+/* Links */
+
+.parcelas-link {
+    transition: all 0.2s ease;
+}
+
+.parcelas-link:hover {
+    color: #173d2b;
+}
+
+/* CORREÇÃO DE CONTRASTE — CARD SALDO DO MÊS */
+
+.card-saldo,
+.card-saldo h1,
+.card-saldo h2,
+.card-saldo h3,
+.card-saldo p,
+.card-saldo span,
+.card-saldo strong,
+.card-saldo .card-title,
+.card-saldo .card-value,
+.card-saldo .summary-card-top {
+    color: #ffffff !important;
+}
+
+.card-saldo .summary-icon {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.card-saldo small {
+    color: rgba(255, 255, 255, 0.82) !important;
+}

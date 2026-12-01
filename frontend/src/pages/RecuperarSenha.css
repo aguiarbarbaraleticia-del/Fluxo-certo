@@ -1,0 +1,254 @@
+
+/* =========================================
+   FLUXO CERTO — RECUPERAÇÃO DE SENHA
+   Identidade visual: verde, moderno e elegante
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* VARIÁVEIS VISUAIS */
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+/* CONTAINER */
+
+.recuperar-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: var(--fundo);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--texto-principal);
+}
+
+/* CARTÃO DE RECUPERAÇÃO */
+
+.recuperar-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.recuperar-card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+/* MARCA */
+
+.recuperar-brand {
+    margin-bottom: 35px;
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-align: center;
+}
+
+.recuperar-brand span {
+    color: var(--verde-medio);
+}
+
+/* TÍTULO */
+
+.recuperar-card h1 {
+    margin: 0 0 14px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    text-align: center;
+}
+
+/* SUBTÍTULO */
+
+.recuperar-subtitle {
+    margin: 0 0 30px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.recuperar-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.recuperar-card .form-group label {
+    color: var(--texto-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.recuperar-card .form-group input {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: var(--branco);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recuperar-card .form-group input::placeholder {
+    color: #a0aaa2;
+}
+
+.recuperar-card .form-group input:hover {
+    border-color: #cbdccf;
+}
+
+.recuperar-card .form-group input:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+/* BOTÃO DO FORMULÁRIO */
+
+.recuperar-card form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #245b3e, #397653);
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.13);
+    transition: all 0.25s ease;
+}
+
+.recuperar-card form button:hover {
+    background: linear-gradient(135deg, #173d2b, #286b46);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.18);
+}
+
+.recuperar-card form button:active {
+    transform: translateY(0);
+}
+
+/* VOLTAR AO LOGIN */
+
+.voltar-login {
+    margin-top: 28px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+.voltar-login a {
+    color: var(--verde-principal);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.voltar-login a:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+/* ACESSIBILIDADE */
+
+.recuperar-card button:focus-visible,
+.voltar-login a:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.45);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE — TABLETS E CELULARES */
+
+@media (max-width: 600px) {
+    .recuperar-container {
+        padding: 20px 16px;
+    }
+
+    .recuperar-card {
+        padding: 32px 25px;
+        border-radius: 18px;
+    }
+
+    .recuperar-brand {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .recuperar-card h1 {
+        font-size: 23px;
+    }
+
+    .recuperar-subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .recuperar-card .form-group input {
+        font-size: 16px;
+    }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 360px) {
+    .recuperar-container {
+        padding: 15px 12px;
+    }
+
+    .recuperar-card {
+        padding: 26px 19px;
+    }
+
+    .recuperar-brand {
+        font-size: 22px;
+    }
+
+    .recuperar-card h1 {
+        font-size: 21px;
+    }
+}

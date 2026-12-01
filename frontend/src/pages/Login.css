@@ -1,0 +1,486 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f7f5;
+}
+
+/* ==============================
+   ESTRUTURA PRINCIPAL
+================================ */
+
+.login-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 70% 30%;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    color: #24382c;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ==============================
+   PAINEL ESQUERDO - MASCOTE
+================================ */
+
+.login-presentation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 0;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #173d2b,
+        #245b3e
+    );
+}
+
+.login-brand {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.login-brand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ==============================
+   MARCA-D'ÁGUA
+================================ */
+
+.login-watermark {
+    display: none;
+}
+
+/* ==============================
+   PAINEL DIREITO - LOGIN
+================================ */
+
+.login-form-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f5f7f5,
+        #e8f1e9
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+
+    padding: 34px 29px;
+
+    background: #ffffff;
+
+    border: 1px solid #e7ece7;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 28px rgba(31, 65, 43, 0.08);
+}
+
+/* ==============================
+   CABEÇALHO
+================================ */
+
+.login-card-heading {
+    margin-bottom: 27px;
+    text-align: left;
+}
+
+.login-welcome-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: #397653;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.login-card-heading h2 {
+    margin: 0 0 10px;
+
+    color: #173d2b;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+}
+
+.login-card-heading p {
+    margin: 0;
+
+    color: #78867c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   CAMPOS
+================================ */
+
+.login-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 19px;
+}
+
+.login-card .form-group label {
+    color: #24382c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-card .form-group input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+
+    border: 1px solid #e0e9e1;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #24382c;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card .form-group input::placeholder {
+    color: #a0aaa3;
+}
+
+.login-card .form-group input:hover {
+    border-color: #cbdccf;
+}
+
+.login-card .form-group input:focus {
+    border-color: #397653;
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+/* ==============================
+   RECUPERAÇÃO DE SENHA
+================================ */
+
+.login-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 19px;
+}
+
+.forgot-password {
+    color: #397653;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    color: #173d2b;
+    text-decoration: underline;
+}
+
+/* ==============================
+   ERRO
+================================ */
+
+.login-error {
+    padding: 12px;
+    margin-bottom: 15px;
+
+    border: 1px solid #f0dada;
+    border-radius: 9px;
+
+    background: #fbeeee;
+    color: #bd5353;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   BOTÃO ENTRAR
+================================ */
+
+.login-card form button {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #245b3e,
+        #397653
+    );
+
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.13);
+
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-card form button:hover {
+    background: linear-gradient(
+        135deg,
+        #173d2b,
+        #286b46
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.18);
+}
+
+.login-card form button:active {
+    transform: translateY(0);
+}
+
+.login-card form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==============================
+   DIVISOR
+================================ */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin: 22px 0;
+
+    color: #78867c;
+    font-size: 11px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e7ece7;
+}
+
+/* ==============================
+   CADASTRO
+================================ */
+
+.register-text {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin: 0;
+
+    color: #78867c;
+    font-size: 12px;
+}
+
+.register-text a {
+    color: #245b3e;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.register-text a:hover {
+    color: #173d2b;
+    text-decoration: underline;
+}
+
+/* ==============================
+   ACESSIBILIDADE
+================================ */
+
+.login-card button:focus-visible,
+.login-card a:focus-visible,
+.login-card input:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.35);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   TABLETS
+================================ */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+    .login-container {
+        grid-template-columns: 62% 38%;
+    }
+
+    .login-form-section {
+        padding: 20px;
+    }
+
+    .login-card {
+        padding: 29px 23px;
+    }
+
+    .login-card-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* ==============================
+   CELULARES
+================================ */
+
+@media (max-width: 700px) {
+    .login-container {
+        grid-template-columns: 1fr;
+        overflow: visible;
+    }
+
+    .login-presentation {
+        width: 100%;
+        height: 40vh;
+        height: 40svh;
+        min-height: 260px;
+        max-height: 390px;
+    }
+
+    .login-brand {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+    }
+
+    .login-brand img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .login-form-section {
+        width: 100%;
+        min-height: auto;
+        padding: 28px 18px 35px;
+    }
+
+    .login-card {
+        max-width: 440px;
+        padding: 28px 23px;
+        border-radius: 18px;
+    }
+
+    .login-card-heading h2 {
+        font-size: 25px;
+    }
+
+    .login-card .form-group input {
+        font-size: 16px;
+    }
+}
+
+/* ==============================
+   TELAS MUITO PEQUENAS
+================================ */
+
+@media (max-width: 380px) {
+    .login-presentation {
+        min-height: 220px;
+    }
+
+    .login-form-section {
+        padding: 22px 13px 28px;
+    }
+
+    .login-card {
+        padding: 24px 18px;
+    }
+
+    .login-card-heading h2 {
+        font-size: 23px;
+    }
+}

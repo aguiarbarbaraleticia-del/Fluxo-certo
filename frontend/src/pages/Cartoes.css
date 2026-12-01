@@ -1,0 +1,682 @@
+
+/* =========================================
+   FLUXO CERTO — PÁGINA DE CARTÕES
+   Identidade visual: verde, moderno e elegante
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   VARIÁVEIS VISUAIS
+========================================= */
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --vermelho: #c75b5b;
+    --vermelho-claro: #fbeeee;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.cartoes-container {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cartoes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 90px;
+    padding: 20px 45px;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.cartoes-brand {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.cartoes-brand span {
+    color: var(--verde-medio);
+}
+
+.cartoes-header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--verde-principal);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cartoes-header a:hover {
+    color: var(--verde-escuro);
+    transform: translateX(-2px);
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.cartoes-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 38px 45px 30px;
+}
+
+/* =========================================
+   TÍTULO DA PÁGINA
+========================================= */
+
+.cartoes-title {
+    margin-bottom: 30px;
+}
+
+.cartoes-title h1 {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 33px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.cartoes-title p {
+    margin: 9px 0 0;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORMULÁRIO DE CARTÕES
+========================================= */
+
+.cartoes-form-card {
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 28px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.25s ease;
+}
+
+.cartoes-form-card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+.cartoes-form-card h2 {
+    margin: 0 0 25px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.cartoes-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================================
+   CAMPOS DO FORMULÁRIO
+========================================= */
+
+.cartoes-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.cartoes-form-group label {
+    color: var(--texto-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cartoes-form-group input {
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: var(--branco);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartoes-form-group input::placeholder {
+    color: #a0aaa2;
+}
+
+.cartoes-form-group input:hover {
+    border-color: #cbdccf;
+}
+
+.cartoes-form-group input:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+/* =========================================
+   BOTÕES DO FORMULÁRIO
+========================================= */
+
+.cartoes-form-card form > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #245b3e, #397653);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.13);
+    transition: all 0.25s ease;
+}
+
+.cartoes-form-card form > button:hover {
+    background: linear-gradient(135deg, #173d2b, #286b46);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.18);
+}
+
+.cartoes-form-card form > button:active {
+    transform: translateY(0);
+}
+
+/* Botão cancelar */
+
+.cartoes-form-card form > .cartoes-btn-cancelar {
+    border: 1px solid var(--borda);
+    background: var(--verde-suave);
+    color: var(--verde-principal);
+    box-shadow: none;
+}
+
+.cartoes-form-card form > .cartoes-btn-cancelar:hover {
+    border-color: #cbdccf;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+/* =========================================
+   MENSAGENS E ESTADOS VAZIOS
+========================================= */
+
+.cartoes-erro {
+    margin-bottom: 25px;
+    padding: 14px 17px;
+    border: 1px solid #f2dada;
+    border-radius: 12px;
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cartoes-vazio {
+    padding: 30px 20px;
+    border: 1px dashed #cbdccf;
+    border-radius: 15px;
+    background: var(--branco);
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =========================================
+   LISTA DE CARTÕES
+========================================= */
+
+.cartoes-lista {
+    margin-top: 35px;
+}
+
+.cartoes-lista h2 {
+    margin: 0 0 23px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Grade de cartões */
+
+.cartoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* =========================================
+   CARD INDIVIDUAL
+========================================= */
+
+.cartao-item {
+    position: relative;
+    min-width: 0;
+    padding: 25px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f2f7f2 100%);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* Detalhe decorativo */
+
+.cartao-item::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    bottom: -55px;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: rgba(57, 118, 83, 0.06);
+    pointer-events: none;
+}
+
+/* =========================================
+   CABEÇALHO DO CARTÃO
+========================================= */
+
+.cartao-topo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Status */
+
+.cartao-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e7f4e9;
+    color: #32734d;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
+   INFORMAÇÕES DO CARTÃO
+========================================= */
+
+.cartao-item h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 15px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.cartao-numero {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 30px;
+    color: var(--verde-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(17px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DETALHES DO CARTÃO
+========================================= */
+
+.cartao-detalhes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+}
+
+.cartao-detalhes span {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: var(--texto-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cartao-detalhes strong {
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   AÇÕES DO CARTÃO
+========================================= */
+
+.cartao-acoes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 23px;
+    padding-top: 17px;
+    border-top: 1px solid var(--borda);
+}
+
+.cartao-acoes button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    min-height: 40px;
+    padding: 10px 14px;
+    border: 1px solid #d5e7d9;
+    border-radius: 10px;
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.cartao-acoes button:hover {
+    border-color: var(--verde-principal);
+    background: var(--verde-principal);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36, 91, 62, 0.15);
+}
+
+.cartao-acoes button:active {
+    transform: translateY(0);
+}
+
+/* Botão excluir */
+
+.cartao-acoes .cartao-btn-excluir {
+    border-color: #f0dada;
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+.cartao-acoes .cartao-btn-excluir:hover {
+    border-color: var(--vermelho);
+    background: var(--vermelho);
+    color: #ffffff;
+    box-shadow: 0 5px 12px rgba(199, 91, 91, 0.15);
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.cartoes-footer {
+    padding: 25px 10px 15px;
+    color: #9aa59c;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.cartoes-container button:focus-visible,
+.cartoes-container a:focus-visible,
+.cartoes-container input:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.45);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .cartoes-content {
+        padding: 30px 25px;
+    }
+
+    .cartoes-header {
+        padding: 20px 30px;
+    }
+
+    .cartoes-grid {
+        gap: 15px;
+    }
+
+    .cartoes-form-card {
+        padding: 25px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+    .cartoes-header {
+        min-height: 75px;
+        padding: 16px 20px;
+    }
+
+    .cartoes-content {
+        padding: 25px 18px;
+    }
+
+    .cartoes-title h1 {
+        font-size: 26px;
+    }
+
+    .cartoes-form-card {
+        padding: 23px 20px;
+    }
+
+    .cartoes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-item {
+        padding: 22px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+========================================= */
+
+@media (max-width: 600px) {
+    .cartoes-header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px 16px;
+        text-align: center;
+    }
+
+    .cartoes-brand {
+        font-size: 21px;
+    }
+
+    .cartoes-header a {
+        font-size: 12px;
+    }
+
+    .cartoes-content {
+        padding: 23px 16px;
+    }
+
+    .cartoes-title h1 {
+        font-size: 24px;
+    }
+
+    .cartoes-title p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .cartoes-form-card {
+        padding: 21px 17px;
+    }
+
+    .cartoes-form-card h2 {
+        font-size: 17px;
+    }
+
+    .cartoes-form-card form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cartoes-form-group input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .cartoes-form-card form > button {
+        width: 100%;
+        min-height: 47px;
+    }
+
+    .cartoes-lista h2 {
+        font-size: 18px;
+    }
+
+    .cartao-item {
+        padding: 20px;
+    }
+
+    .cartao-numero {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .cartao-detalhes {
+        gap: 10px;
+    }
+
+    .cartao-acoes {
+        gap: 9px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELAS MUITO PEQUENAS
+========================================= */
+
+@media (max-width: 380px) {
+    .cartoes-content {
+        padding: 20px 12px;
+    }
+
+    .cartoes-form-card {
+        padding: 19px 15px;
+    }
+
+    .cartao-item {
+        padding: 17px;
+    }
+
+    .cartao-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cartao-detalhes {
+        flex-direction: column;
+    }
+
+    .cartao-acoes {
+        flex-direction: column;
+    }
+
+    .cartao-acoes button {
+        width: 100%;
+        flex: auto;
+    }
+}

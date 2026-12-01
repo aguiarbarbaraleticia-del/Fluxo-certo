@@ -1,0 +1,861 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   FLUXO CERTO — RESERVA FINANCEIRA
+   IDENTIDADE VISUAL
+========================================= */
+
+:root {
+    --reserva-green: #245b3e;
+    --reserva-green-dark: #173d2b;
+    --reserva-green-light: #e8f1e9;
+    --reserva-green-soft: #f2f7f2;
+
+    --reserva-text: #24382c;
+    --reserva-muted: #78867c;
+
+    --reserva-border: #e7ece7;
+    --reserva-shadow: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --reserva-shadow-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+
+    --reserva-radius: 18px;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.reserva-content {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 38px 35px 45px;
+    color: var(--reserva-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* MARCA-D'ÁGUA */
+
+.reserva-content::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 58%;
+    width: 720px;
+    height: 720px;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: url('/logo-fluxo-transparente.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.07;
+}
+
+.reserva-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* CARREGAMENTO */
+
+.reserva-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7f5;
+    color: var(--reserva-green);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+}
+
+/* =========================================
+   APRESENTAÇÃO
+========================================= */
+
+.reserva-intro {
+    margin-bottom: 30px;
+}
+
+.reserva-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--reserva-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.reserva-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    border-radius: 10px;
+    background: #83b895;
+}
+
+.reserva-intro h1 {
+    margin: 13px 0 10px;
+    color: var(--reserva-green-dark);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.reserva-intro p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--reserva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.reserva-alerta {
+    margin-bottom: 20px;
+    padding: 15px 19px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.reserva-alerta-erro {
+    background: #fbeeee;
+    border: 1px solid #f0dada;
+    color: #b34f4f;
+}
+
+.reserva-alerta-sucesso {
+    background: var(--reserva-green-light);
+    border: 1px solid #d5e7d9;
+    color: var(--reserva-green);
+}
+
+/* =========================================
+   CARTÕES PRINCIPAIS
+========================================= */
+
+.reserva-card,
+.reserva-summary-card {
+    position: relative;
+    min-width: 0;
+    padding: 27px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--reserva-border);
+    border-radius: var(--reserva-radius);
+    box-shadow: var(--reserva-shadow);
+}
+
+.reserva-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.reserva-summary-card {
+    min-height: 160px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reserva-summary-card::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    bottom: -55px;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: rgba(104, 164, 119, 0.07);
+    pointer-events: none;
+}
+
+.reserva-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--reserva-shadow-hover);
+}
+
+.reserva-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--reserva-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reserva-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.saldo-icon {
+    background: #e8f1e9;
+    color: #287044;
+}
+
+.meta-icon {
+    background: #edf1fa;
+    color: #5875b5;
+}
+
+.restante-icon {
+    background: #fbf1e5;
+    color: #b77a32;
+}
+
+.reserva-summary-card h2 {
+    position: relative;
+    z-index: 1;
+    margin: 19px 0 8px;
+    color: var(--reserva-green-dark);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(22px, 2.2vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    overflow-wrap: anywhere;
+}
+
+.reserva-summary-card p {
+    margin: 0;
+    color: var(--reserva-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CABEÇALHOS DAS SEÇÕES
+========================================= */
+
+.reserva-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.reserva-section-heading h2 {
+    margin: 0 0 7px;
+    color: var(--reserva-text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.reserva-section-heading p {
+    margin: 0;
+    color: var(--reserva-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.reserva-section-heading > strong {
+    color: var(--reserva-green);
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PROGRESSO DA META
+========================================= */
+
+.reserva-progresso {
+    margin-bottom: 24px;
+}
+
+.reserva-progress-track {
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    background: #edf2ed;
+    border-radius: 30px;
+}
+
+.reserva-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #245b3e, #70a982);
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(54, 132, 79, 0.18);
+    transition: width 0.6s ease;
+}
+
+.reserva-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--reserva-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   OPERAÇÕES
+========================================= */
+
+.reserva-operacoes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+    align-items: start;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* ABAS */
+
+.reserva-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 5px;
+    background: var(--reserva-green-soft);
+    border-radius: 12px;
+}
+
+.reserva-tab {
+    flex: 1;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--reserva-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.reserva-tab:hover {
+    background: var(--reserva-green-light);
+    color: var(--reserva-green);
+}
+
+.reserva-tab.ativo {
+    background: var(--reserva-green);
+    border-color: var(--reserva-green);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(34, 77, 47, 0.12);
+}
+
+.reserva-tab.retirada-ativa {
+    background: #fff;
+    border-color: #f0d7d2;
+    color: #b45d52;
+    box-shadow: 0 3px 10px rgba(120, 60, 50, 0.06);
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.reserva-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.reserva-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.reserva-field-full {
+    grid-column: 1 / -1;
+}
+
+.reserva-field label,
+.reserva-criar-card label {
+    color: var(--reserva-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reserva-field input,
+.reserva-criar-card input {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid var(--reserva-border);
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: var(--reserva-text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reserva-field input:hover,
+.reserva-criar-card input:hover {
+    border-color: #cbdccf;
+}
+
+.reserva-field input:focus,
+.reserva-criar-card input:focus {
+    border-color: var(--reserva-green);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+.reserva-field input::placeholder,
+.reserva-criar-card input::placeholder {
+    color: #a0aaa2;
+}
+
+/* CAMPO DE MOEDA */
+
+.reserva-input-moeda {
+    display: flex;
+    align-items: center;
+    height: 47px;
+    overflow: hidden;
+    border: 1px solid var(--reserva-border);
+    border-radius: 11px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reserva-input-moeda:focus-within {
+    border-color: var(--reserva-green);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+.reserva-input-moeda span {
+    padding: 0 14px;
+    color: var(--reserva-muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reserva-input-moeda input {
+    height: 100%;
+    padding-left: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.reserva-input-moeda input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.reserva-btn-principal,
+.reserva-btn-secundario {
+    min-height: 46px;
+    padding: 12px 19px;
+    border: none;
+    border-radius: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.reserva-btn-principal {
+    background: linear-gradient(135deg, #245b3e, #397653);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.13);
+}
+
+.reserva-btn-principal:hover {
+    background: linear-gradient(135deg, #173d2b, #286b46);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.18);
+}
+
+.reserva-btn-principal:active,
+.reserva-btn-secundario:active {
+    transform: translateY(0);
+}
+
+.reserva-form > .reserva-btn-principal {
+    grid-column: 1 / -1;
+}
+
+.reserva-meta-form {
+    margin-top: 10px;
+}
+
+.reserva-btn-secundario {
+    grid-column: 1 / -1;
+    background: var(--reserva-green-light);
+    border: 1px solid #d5e7d9;
+    color: var(--reserva-green);
+}
+
+.reserva-btn-secundario:hover {
+    background: #dcefe1;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   CRIAÇÃO DA RESERVA
+========================================= */
+
+.reserva-criar-card {
+    max-width: 590px;
+    margin: 40px auto 60px;
+    padding: 38px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--reserva-border);
+    border-radius: 20px;
+    box-shadow: var(--reserva-shadow);
+}
+
+.reserva-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    background: var(--reserva-green-light);
+    color: var(--reserva-green);
+    font-size: 27px;
+}
+
+.reserva-criar-card h2 {
+    margin: 0 0 12px;
+    color: var(--reserva-text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.reserva-criar-card p {
+    margin: 0 0 25px;
+    color: var(--reserva-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.reserva-criar-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.reserva-criar-card .reserva-btn-principal {
+    margin-top: 9px;
+}
+
+/* =========================================
+   HISTÓRICO
+========================================= */
+
+.reserva-historico {
+    margin-bottom: 12px;
+}
+
+.reserva-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--reserva-border);
+    border-radius: 13px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.reserva-tabela {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+.reserva-tabela th {
+    padding: 15px;
+    background: var(--reserva-green-soft);
+    color: var(--reserva-green-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.reserva-tabela td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--reserva-border);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--reserva-muted);
+    white-space: nowrap;
+}
+
+.reserva-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reserva-tabela tbody tr {
+    transition: background 0.2s ease;
+}
+
+.reserva-tabela tbody tr:hover td {
+    background: #f8fbf8;
+}
+
+/* TIPOS DE OPERAÇÃO */
+
+.reserva-tipo {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.reserva-tipo.deposito {
+    background: var(--reserva-green-light);
+    color: var(--reserva-green);
+}
+
+.reserva-tipo.retirada {
+    background: #fbeeee;
+    color: var(--vermelho, #c75b5b);
+}
+
+.valor-deposito {
+    color: var(--reserva-green) !important;
+    font-weight: 800;
+}
+
+.valor-retirada {
+    color: #c75b5b !important;
+    font-weight: 800;
+}
+
+/* HISTÓRICO VAZIO */
+
+.reserva-historico-vazio {
+    padding: 40px 15px;
+    color: var(--reserva-muted);
+    text-align: center;
+}
+
+.reserva-historico-vazio span {
+    display: block;
+    margin-bottom: 12px;
+    color: #80a98a;
+    font-size: 32px;
+}
+
+.reserva-historico-vazio p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.reserva-footer {
+    padding: 32px 10px 12px;
+    color: #9aa89f;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.reserva-tab:focus-visible,
+.reserva-btn-principal:focus-visible,
+.reserva-btn-secundario:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.4);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .reserva-content {
+        padding: 32px 25px;
+    }
+
+    .reserva-operacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-summary-card {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 850px) {
+    .reserva-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .reserva-summary-card {
+        min-height: 140px;
+    }
+
+    .reserva-content::before {
+        width: 500px;
+        height: 500px;
+        left: 50%;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+    .reserva-content {
+        padding: 25px 16px;
+    }
+
+    .reserva-intro h1 {
+        font-size: 25px;
+    }
+
+    .reserva-intro p {
+        font-size: 12px;
+    }
+
+    .reserva-card,
+    .reserva-summary-card {
+        padding: 21px;
+        border-radius: 16px;
+    }
+
+    .reserva-form {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-field-full,
+    .reserva-form > .reserva-btn-principal,
+    .reserva-btn-secundario {
+        grid-column: auto;
+    }
+
+    .reserva-progress-info {
+        font-size: 10px;
+    }
+
+    .reserva-section-heading {
+        align-items: flex-start;
+    }
+
+    .reserva-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .reserva-section-heading > strong {
+        font-size: 21px;
+    }
+
+    .reserva-criar-card {
+        margin: 25px auto 40px;
+        padding: 26px 21px;
+        border-radius: 18px;
+    }
+
+    .reserva-tabs {
+        gap: 6px;
+    }
+
+    .reserva-tab {
+        min-height: 40px;
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+
+    .reserva-field input,
+    .reserva-criar-card input {
+        font-size: 16px;
+    }
+
+    .reserva-tabela {
+        min-width: 560px;
+    }
+
+    .reserva-content::before {
+        width: 360px;
+        height: 360px;
+        left: 50%;
+        opacity: 0.045;
+    }
+}
+
+/* =========================================
+   TELAS MUITO PEQUENAS
+========================================= */
+
+@media (max-width: 380px) {
+    .reserva-content {
+        padding: 22px 12px;
+    }
+
+    .reserva-intro h1 {
+        font-size: 23px;
+    }
+
+    .reserva-card,
+    .reserva-summary-card {
+        padding: 18px;
+    }
+
+    .reserva-section-heading {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .reserva-criar-card {
+        padding: 22px 17px;
+    }
+
+    .reserva-summary-card h2 {
+        font-size: 23px;
+    }
+}

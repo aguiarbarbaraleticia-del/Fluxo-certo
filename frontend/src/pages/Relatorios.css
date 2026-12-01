@@ -1,0 +1,624 @@
+
+/* =========================================
+   FLUXO CERTO — PÁGINA DE RELATÓRIOS
+   Identidade visual: verde, moderno e elegante
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* VARIÁVEIS VISUAIS */
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --vermelho: #c75b5b;
+    --vermelho-claro: #fbeeee;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+.relatorios-container {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.relatorios-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 90px;
+    padding: 20px 45px;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.relatorios-brand {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.relatorios-brand span {
+    color: var(--verde-medio);
+}
+
+.relatorios-header a {
+    color: var(--verde-principal);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.relatorios-header a:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.relatorios-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 38px 35px 45px;
+}
+
+/* TÍTULO */
+
+.relatorios-title {
+    margin-bottom: 30px;
+}
+
+.relatorios-title h1 {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 33px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.relatorios-title p {
+    margin: 9px 0 0;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BLOCOS PRINCIPAIS
+========================================= */
+
+.relatorios-filtros,
+.relatorios-resumo,
+.relatorios-exportacao,
+.relatorios-detalhes {
+    min-width: 0;
+    margin-bottom: 25px;
+    padding: 28px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.25s ease;
+}
+
+.relatorios-filtros:hover,
+.relatorios-resumo:hover,
+.relatorios-exportacao:hover,
+.relatorios-detalhes:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+.relatorios-filtros h2,
+.relatorios-resumo h2,
+.relatorios-exportacao h2,
+.relatorios-detalhes h2 {
+    margin: 0 0 24px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.relatorios-filtros-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.relatorios-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.relatorios-form-group label {
+    color: var(--texto-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.relatorios-form-group input,
+.relatorios-form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: var(--branco);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.relatorios-form-group input::placeholder {
+    color: #a0aaa2;
+}
+
+.relatorios-form-group input:hover,
+.relatorios-form-group select:hover {
+    border-color: #cbdccf;
+}
+
+.relatorios-form-group input:focus,
+.relatorios-form-group select:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.relatorios-filtros button,
+.relatorios-botoes button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #245b3e, #397653);
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.12);
+    transition: all 0.25s ease;
+}
+
+.relatorios-filtros button:hover,
+.relatorios-botoes button:hover {
+    background: linear-gradient(135deg, #173d2b, #286b46);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.17);
+}
+
+.relatorios-filtros button:active,
+.relatorios-botoes button:active {
+    transform: translateY(0);
+}
+
+/* ACESSIBILIDADE */
+
+.relatorios-filtros button:focus-visible,
+.relatorios-botoes button:focus-visible,
+.relatorios-header a:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.45);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   CARTÕES DO RESUMO FINANCEIRO
+========================================= */
+
+.relatorios-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.relatorio-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--verde-suave);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--verde-medio);
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.relatorio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+.relatorio-card h3 {
+    margin: 0 0 15px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.relatorio-card p {
+    margin: 0;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.relatorio-card span {
+    display: block;
+    margin-top: 12px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* CORES DOS CARTÕES */
+
+.relatorio-card.receita {
+    border-left-color: var(--verde-principal);
+}
+
+.relatorio-card.receita p {
+    color: var(--verde-principal);
+}
+
+.relatorio-card.despesa {
+    border-left-color: var(--vermelho);
+}
+
+.relatorio-card.despesa p {
+    color: var(--vermelho);
+}
+
+.relatorio-card.saldo {
+    border-left-color: var(--verde-medio);
+}
+
+.relatorio-card.saldo p {
+    color: var(--verde-principal);
+}
+
+/* =========================================
+   TABELA DE RELATÓRIOS
+========================================= */
+
+.relatorios-tabela-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.relatorios-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+.relatorios-tabela th,
+.relatorios-tabela td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+.relatorios-tabela th {
+    background: var(--verde-suave);
+    color: var(--verde-escuro);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.relatorios-tabela td {
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+.relatorios-tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.relatorios-tabela tbody tr {
+    transition: background 0.2s ease;
+}
+
+.relatorios-tabela tbody tr:hover {
+    background: #f7faf7;
+}
+
+/* ESTADO VAZIO */
+
+.relatorios-vazio {
+    padding: 18px 0;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   EXPORTAÇÃO
+========================================= */
+
+.relatorios-exportacao p {
+    margin: 0 0 22px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.relatorios-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .relatorios-header {
+        padding: 20px 30px;
+    }
+
+    .relatorios-content {
+        padding: 32px 25px;
+    }
+
+    .relatorios-filtros,
+    .relatorios-resumo,
+    .relatorios-exportacao,
+    .relatorios-detalhes {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 800px) {
+    .relatorios-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .relatorio-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+    .relatorios-header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 21px 18px;
+        text-align: center;
+    }
+
+    .relatorios-brand {
+        font-size: 22px;
+    }
+
+    .relatorios-header a {
+        font-size: 12px;
+    }
+
+    .relatorios-content {
+        padding: 27px 17px;
+    }
+
+    .relatorios-title h1 {
+        font-size: 25px;
+    }
+
+    .relatorios-title p {
+        font-size: 13px;
+    }
+
+    .relatorios-cards,
+    .relatorios-filtros-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .relatorio-card:last-child {
+        grid-column: auto;
+    }
+
+    .relatorios-filtros,
+    .relatorios-resumo,
+    .relatorios-exportacao,
+    .relatorios-detalhes {
+        padding: 22px 19px;
+        border-radius: 16px;
+    }
+
+    .relatorios-filtros h2,
+    .relatorios-resumo h2,
+    .relatorios-exportacao h2,
+    .relatorios-detalhes h2 {
+        font-size: 17px;
+    }
+
+    .relatorios-form-group input,
+    .relatorios-form-group select {
+        font-size: 16px;
+    }
+
+    .relatorios-botoes {
+        flex-direction: column;
+    }
+
+    .relatorios-botoes button,
+    .relatorios-filtros button {
+        width: 100%;
+    }
+
+    .relatorios-tabela {
+        min-width: 550px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 420px) {
+    .relatorios-content {
+        padding: 23px 13px;
+    }
+
+    .relatorios-filtros,
+    .relatorios-resumo,
+    .relatorios-exportacao,
+    .relatorios-detalhes {
+        padding: 19px 15px;
+    }
+
+    .relatorios-title h1 {
+        font-size: 23px;
+    }
+
+    .relatorio-card {
+        padding: 20px;
+    }
+
+    .relatorio-card p {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   IMPRESSÃO E PDF
+========================================= */
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+
+    .relatorios-container {
+        min-height: auto;
+        background: #ffffff !important;
+    }
+
+    .nao-imprimir,
+    .relatorios-header a,
+    .relatorios-filtros,
+    .relatorios-exportacao {
+        display: none !important;
+    }
+
+    .relatorios-header {
+        min-height: auto;
+        padding: 10px;
+        border-bottom: 1px solid #dddddd;
+        box-shadow: none;
+    }
+
+    .relatorios-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .relatorios-resumo,
+    .relatorios-detalhes {
+        margin-bottom: 15px;
+        padding: 18px;
+        border: 1px solid #dddddd;
+        border-radius: 0;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .relatorios-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .relatorio-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .relatorios-tabela-container {
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .relatorios-tabela {
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .relatorios-tabela th,
+    .relatorios-tabela td {
+        padding: 8px;
+    }
+
+    .relatorios-tabela th {
+        background: #f0f4f0 !important;
+        color: #173d2b !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .relatorios-tabela tbody tr:hover {
+        background: transparent;
+    }
+}

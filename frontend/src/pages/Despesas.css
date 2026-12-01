@@ -1,0 +1,903 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --vermelho: #c75b5b;
+    --vermelho-claro: #fbeeee;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--texto-principal);
+    background: var(--fundo);
+}
+
+/* ==============================
+   CONTAINER PRINCIPAL
+================================ */
+
+.despesas-container {
+    min-height: 100vh;
+    background: var(--fundo);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--texto-principal);
+}
+
+/* ==============================
+   CABEÇALHO
+================================ */
+
+.despesas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px 8%;
+
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+
+    box-shadow: 0 3px 15px rgba(31, 65, 43, 0.03);
+}
+
+.despesas-brand {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.despesas-brand span {
+    color: var(--verde-medio);
+}
+
+.despesas-header a {
+    padding: 10px 17px;
+
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+
+    color: var(--verde-principal);
+    background: var(--branco);
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.despesas-header a:hover {
+    border-color: var(--verde-medio);
+    background: var(--verde-suave);
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   CONTEÚDO
+================================ */
+
+.despesas-content {
+    width: 100%;
+    max-width: 1180px;
+
+    margin: 0 auto;
+    padding: 40px 30px 60px;
+}
+
+.despesas-title {
+    margin-bottom: 28px;
+}
+
+.despesas-title h1 {
+    margin-bottom: 8px;
+
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.despesas-title p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   MENSAGEM DE ERRO
+================================ */
+
+.despesas-erro {
+    padding: 13px 16px;
+    margin-bottom: 22px;
+
+    border: 1px solid #f0dada;
+    border-radius: 10px;
+
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   CARD DO FORMULÁRIO
+================================ */
+
+.despesas-card {
+    padding: 28px;
+    margin-bottom: 38px;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+}
+
+.despesas-card h2 {
+    margin-bottom: 25px;
+
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* ==============================
+   FORMULÁRIO
+================================ */
+
+.despesas-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.despesas-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.despesas-form-group label {
+    color: var(--texto-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.despesas-form-group input,
+.despesas-form-group select,
+.despesas-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: 1px solid #dfe8e0;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: var(--branco);
+    color: var(--texto-principal);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+.despesas-form-group input::placeholder,
+.despesas-form-group textarea::placeholder {
+    color: #a0aaa3;
+}
+
+.despesas-form-group input:hover,
+.despesas-form-group select:hover,
+.despesas-form-group textarea:hover {
+    border-color: #cbdccf;
+}
+
+.despesas-form-group input:focus,
+.despesas-form-group select:focus,
+.despesas-form-group textarea:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.11);
+}
+
+.despesas-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.despesas-observacoes {
+    grid-column: 1 / -1;
+}
+
+/* ==============================
+   BOTÕES DO FORMULÁRIO
+================================ */
+
+.despesas-form-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+.despesa-btn-salvar,
+.despesa-btn-cancelar {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.despesa-btn-salvar {
+    background: var(--verde-principal);
+    color: var(--branco);
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.12);
+}
+
+.despesa-btn-salvar:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 91, 62, 0.17);
+}
+
+.despesa-btn-salvar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.despesa-btn-cancelar {
+    border: 1px solid var(--borda);
+    background: #f5f7f5;
+    color: var(--texto-secundario);
+}
+
+.despesa-btn-cancelar:hover {
+    border-color: #cbd8cd;
+    background: #edf2ed;
+}
+
+/* ==============================
+   LISTA DE DESPESAS
+================================ */
+
+.lista-despesas {
+    width: 100%;
+}
+
+.lista-despesas > h2 {
+    margin-bottom: 12px;
+
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.total-despesas {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 15px;
+    margin-bottom: 23px;
+
+    border: 1px solid #dce9de;
+    border-radius: 9px;
+
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.despesas-vazio {
+    padding: 28px 20px;
+
+    border: 1px dashed #cbd8cd;
+    border-radius: 13px;
+
+    background: var(--branco);
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ==============================
+   GRID DE DESPESAS
+================================ */
+
+.despesas-lista-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ==============================
+   CARD DE CADA DESPESA
+================================ */
+
+.despesa-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    padding: 22px;
+
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+
+    background: var(--branco);
+    box-shadow: var(--sombra);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.despesa-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* ==============================
+   CABEÇALHO DA DESPESA
+================================ */
+
+.despesa-item-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.despesa-item-cabecalho h3 {
+    min-width: 0;
+
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.despesa-valor {
+    flex-shrink: 0;
+
+    color: var(--verde-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* ==============================
+   DETALHES DA DESPESA
+================================ */
+
+.despesa-item-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    margin-bottom: 20px;
+}
+
+.despesa-item-detalhes p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.despesa-item-detalhes p span {
+    color: var(--texto-principal);
+    font-weight: 700;
+}
+
+.despesa-observacao-texto {
+    padding: 10px 12px;
+
+    border-radius: 8px;
+    background: var(--verde-suave);
+}
+
+/* ==============================
+   STATUS DA DESPESA
+================================ */
+
+.despesa-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.despesa-status.paga {
+    background: #e8f4eb;
+    color: #287548;
+}
+
+.despesa-status.pendente {
+    background: #fff5df;
+    color: #a97820;
+}
+
+.despesa-status.vencida {
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+/* ==============================
+   ÁREA DE COMPROVANTES
+================================ */
+
+.despesa-comprovantes {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    padding: 16px;
+    margin-top: auto;
+    margin-bottom: 18px;
+
+    border: 1px solid #e1ebe2;
+    border-radius: 12px;
+
+    background: #f8fbf8;
+}
+
+.despesa-comprovantes-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.despesa-comprovantes h4 {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.despesa-comprovantes-cabecalho > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+
+    border-radius: 20px;
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ==============================
+   BOTÃO ANEXAR COMPROVANTE
+================================ */
+
+.despesa-btn-comprovante {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 11px 14px;
+
+    border: 1px dashed #91b49a;
+    border-radius: 9px;
+
+    background: #edf5ee;
+    color: var(--verde-principal);
+
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.despesa-btn-comprovante:hover {
+    border-color: var(--verde-medio);
+    background: #e2efe4;
+    transform: translateY(-1px);
+}
+
+.despesa-btn-comprovante.enviando {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.despesa-input-comprovante {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+.despesa-input-comprovante:focus-visible + .despesa-comprovante-ajuda {
+    outline: 2px solid var(--verde-medio);
+    outline-offset: 3px;
+}
+
+.despesa-comprovante-ajuda {
+    color: var(--texto-secundario);
+    font-size: 10px;
+    text-align: center;
+}
+
+/* ==============================
+   LISTA DE COMPROVANTES
+================================ */
+
+.despesa-lista-comprovantes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 0;
+    margin: 2px 0 0;
+
+    list-style: none;
+}
+
+.despesa-lista-comprovantes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 10px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background: var(--branco);
+}
+
+.despesa-comprovante-arquivo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.despesa-comprovante-icone {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.despesa-comprovante-nome {
+    min-width: 0;
+
+    color: var(--texto-principal);
+    font-size: 11px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.despesa-btn-baixar {
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.despesa-btn-baixar:hover {
+    background: #d8e9dc;
+}
+
+.despesa-btn-baixar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.despesa-sem-comprovante {
+    padding: 10px;
+
+    border: 1px dashed #dce5dd;
+    border-radius: 8px;
+
+    color: var(--texto-secundario);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ==============================
+   AÇÕES DA DESPESA
+================================ */
+
+.despesa-acoes {
+    display: flex;
+    gap: 10px;
+
+    padding-top: 15px;
+    border-top: 1px solid var(--borda);
+}
+
+.despesa-btn-editar,
+.despesa-btn-excluir {
+    flex: 1;
+    padding: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.despesa-btn-editar {
+    border-color: #dce9de;
+    background: var(--verde-suave);
+    color: var(--verde-principal);
+}
+
+.despesa-btn-editar:hover {
+    border-color: #b9d1be;
+    background: var(--verde-claro);
+}
+
+.despesa-btn-excluir {
+    border-color: #f0dddd;
+    background: #fff7f7;
+    color: var(--vermelho);
+}
+
+.despesa-btn-excluir:hover {
+    border-color: #e9c4c4;
+    background: var(--vermelho-claro);
+}
+
+/* ==============================
+   ACESSIBILIDADE
+================================ */
+
+.despesas-container button:focus-visible,
+.despesas-container a:focus-visible,
+.despesas-container input:focus-visible,
+.despesas-container select:focus-visible,
+.despesas-container textarea:focus-visible,
+.despesa-btn-comprovante:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.3);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   TABLETS
+================================ */
+
+@media (max-width: 900px) {
+    .despesas-content {
+        padding: 32px 22px 50px;
+    }
+
+    .despesas-lista-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================
+   CELULARES
+================================ */
+
+@media (max-width: 600px) {
+    .despesas-header {
+        padding: 18px 5%;
+    }
+
+    .despesas-brand {
+        font-size: 19px;
+    }
+
+    .despesas-header a {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .despesas-content {
+        padding: 27px 16px 40px;
+    }
+
+    .despesas-title h1 {
+        font-size: 25px;
+    }
+
+    .despesas-title p {
+        font-size: 13px;
+    }
+
+    .despesas-card {
+        padding: 21px 17px;
+        border-radius: 15px;
+    }
+
+    .despesas-card form {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .despesas-observacoes,
+    .despesas-form-acoes {
+        grid-column: auto;
+    }
+
+    .despesas-form-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .despesa-btn-salvar,
+    .despesa-btn-cancelar {
+        width: 100%;
+    }
+
+    .despesa-item {
+        padding: 18px;
+    }
+
+    .despesa-item-cabecalho {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .despesa-acoes {
+        flex-direction: column;
+    }
+
+    .despesa-lista-comprovantes li {
+        gap: 6px;
+    }
+}
+
+/* ==============================
+   TELAS MUITO PEQUENAS
+================================ */
+
+@media (max-width: 380px) {
+    .despesas-header {
+        gap: 10px;
+    }
+
+    .despesas-brand {
+        font-size: 17px;
+    }
+
+    .despesas-header a {
+        font-size: 10px;
+    }
+
+    .despesas-content {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .despesa-item {
+        padding: 15px;
+    }
+
+    .despesa-comprovantes {
+        padding: 12px;
+    }
+
+    .despesa-comprovantes h4 {
+        font-size: 12px;
+    }
+}
+.despesa-btn-excluir-comprovante {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f1c5c2;
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.despesa-btn-excluir-comprovante:hover {
+    background: #fbdada;
+}
+
+.despesa-btn-excluir-comprovante:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

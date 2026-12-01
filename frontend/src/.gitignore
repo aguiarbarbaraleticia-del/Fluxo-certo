@@ -1,0 +1,32 @@
+
+# Dependências
+node_modules/
+**/node_modules/
+
+# Arquivos de configuração e senhas
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Banco de dados e backups
+*.sql
+*.dump
+backup_mysql/
+
+# Comprovantes e arquivos enviados pelos usuários
+backend/uploads/
+uploads/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/

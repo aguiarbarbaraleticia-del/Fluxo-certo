@@ -1,0 +1,308 @@
+
+/* =========================================
+   FLUXO CERTO — PÁGINA DE CADASTRO
+   Identidade visual: verde, moderno e elegante
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+    --verde-escuro: #173d2b;
+    --verde-principal: #245b3e;
+    --verde-medio: #397653;
+    --verde-claro: #e8f1e9;
+    --verde-suave: #f2f7f2;
+
+    --texto-principal: #24382c;
+    --texto-secundario: #78867c;
+
+    --fundo: #f5f7f5;
+    --branco: #ffffff;
+    --borda: #e7ece7;
+
+    --sombra: 0 8px 28px rgba(31, 65, 43, 0.06);
+    --sombra-hover: 0 12px 32px rgba(31, 65, 43, 0.11);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CONTAINER DE CADASTRO
+========================================= */
+
+.cadastro-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 20px;
+    background: var(--fundo);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   CARD PRINCIPAL
+========================================= */
+
+.cadastro-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 38px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cadastro-card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+/* =========================================
+   IDENTIDADE VISUAL — LOGO
+========================================= */
+
+.cadastro-brand {
+    margin-bottom: 32px;
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-align: center;
+}
+
+.cadastro-brand span {
+    color: var(--verde-medio);
+}
+
+/* =========================================
+   TÍTULO E SUBTÍTULO
+========================================= */
+
+.cadastro-card h1 {
+    margin: 0 0 12px;
+    color: var(--texto-principal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-align: center;
+}
+
+.cadastro-subtitle {
+    margin: 0 0 30px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =========================================
+   CAMPOS DO FORMULÁRIO
+========================================= */
+
+.cadastro-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 21px;
+    min-width: 0;
+}
+
+.cadastro-card .form-group label {
+    color: var(--texto-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Campos de entrada */
+
+.cadastro-card .form-group input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: var(--branco);
+    color: var(--texto-principal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cadastro-card .form-group input::placeholder {
+    color: #a0aaa2;
+}
+
+.cadastro-card .form-group input:hover {
+    border-color: #cbdccf;
+}
+
+.cadastro-card .form-group input:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.12);
+}
+
+/* =========================================
+   BOTÃO DE CADASTRO
+========================================= */
+
+.cadastro-card form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 9px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #245b3e, #397653);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(36, 91, 62, 0.13);
+    transition: all 0.25s ease;
+}
+
+.cadastro-card form button:hover {
+    background: linear-gradient(135deg, #173d2b, #286b46);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(36, 91, 62, 0.20);
+}
+
+.cadastro-card form button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   LINK PARA LOGIN
+========================================= */
+
+.cadastro-login {
+    margin-top: 27px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.cadastro-login a {
+    color: var(--verde-principal);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cadastro-login a:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.cadastro-card button:focus-visible,
+.cadastro-card a:focus-visible,
+.cadastro-card input:focus-visible {
+    outline: 3px solid rgba(57, 118, 83, 0.45);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 760px) {
+    .cadastro-container {
+        padding: 25px 18px;
+    }
+
+    .cadastro-card {
+        max-width: 440px;
+        padding: 32px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+    .cadastro-container {
+        padding: 20px 15px;
+    }
+
+    .cadastro-card {
+        padding: 27px 22px;
+        border-radius: 17px;
+    }
+
+    .cadastro-brand {
+        margin-bottom: 27px;
+        font-size: 24px;
+    }
+
+    .cadastro-card h1 {
+        font-size: 24px;
+    }
+
+    .cadastro-subtitle {
+        margin-bottom: 25px;
+        font-size: 12px;
+    }
+
+    .cadastro-card .form-group {
+        margin-bottom: 18px;
+    }
+
+    .cadastro-card .form-group input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .cadastro-card form button {
+        min-height: 48px;
+    }
+
+    .cadastro-login {
+        margin-top: 23px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+========================================= */
+
+@media (max-width: 360px) {
+    .cadastro-container {
+        padding: 15px 11px;
+    }
+
+    .cadastro-card {
+        padding: 23px 17px;
+    }
+
+    .cadastro-brand {
+        font-size: 22px;
+    }
+
+    .cadastro-card h1 {
+        font-size: 22px;
+    }
+}

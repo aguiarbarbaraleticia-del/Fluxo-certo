@@ -1,0 +1,161 @@
+
+/* Configurações gerais da página */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fundo e fonte principal */
+.app {
+  min-height: 100vh;
+  background: #f5faf6;
+  color: #173d2b;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 8%;
+  background: #ffffff;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: bold;
+  color: #174d32;
+}
+
+.brand span {
+  color: #70a982;
+}
+
+.topbar p {
+  color: #66766c;
+  font-size: 14px;
+}
+
+/* Apresentação */
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.eyebrow {
+  color: #70a982;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #174d32;
+}
+
+.description {
+  max-width: 500px;
+  color: #66766c;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Botões */
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.actions button {
+  padding: 15px 30px;
+  border-radius: 8px;
+  border: 1px solid #174d32;
+  background: #174d32;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.actions button:hover {
+  background: #286b46;
+  transform: translateY(-2px);
+}
+
+.actions button:last-child {
+  background: transparent;
+  color: #174d32;
+}
+
+.actions button:last-child:hover {
+  background: #e3f0e6;
+}
+
+/* Rodapé */
+.footer {
+  padding: 24px;
+  text-align: center;
+  color: #7b8b80;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .topbar p {
+    text-align: center;
+  }
+
+  .welcome {
+    padding: 55px 20px;
+  }
+}
+
+.button-link {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 8px;
+  border: 1px solid #174d32;
+  background: #174d32;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.button-link:hover {
+  background: #286b46;
+  transform: translateY(-2px);
+}
+
+.button-link.secondary {
+  background: transparent;
+  color: #174d32;
+}
+
+.button-link.secondary:hover {
+  background: #e3f0e6;
+}
